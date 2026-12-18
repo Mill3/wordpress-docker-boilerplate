@@ -1,5 +1,5 @@
 ---
-name: wp-activate-site-video
+name: activate-site-video
 description: Use when a Mill3 WP theme needs its full-screen video overlay (site-video) turned on, or when asked to "activate", "enable" or "turn on" site-video, or when links to on-site .mp4/.webm files, data-site-video-url or data-site-video-oembed buttons do nothing.
 ---
 

@@ -1,5 +1,5 @@
 ---
-name: wp-activate-gdpr
+name: activate-gdpr
 description: Use when a client has approved the Mill3 GDPR / cookie-consent solution and it must be turned on in a Mill3 WP theme, or when asked to "activate", "enable" or "turn on" GDPR, the cookie banner, the consent panel or the footer "Cookies preferences" button.
 ---
 
