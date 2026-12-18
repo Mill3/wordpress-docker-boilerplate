@@ -8,7 +8,7 @@ argument-hint: <figma-url>
 
 Takes a Figma design-system section and, in a Mill3 WP theme, writes the SCSS tokens, self-hosted fonts, button and input components, the `page-styleguide.twig` data, and a published `styleguide` page. Boilerplate styling is placeholder and may be replaced.
 
-Lookup tables (naming, breakpoints, button catalog, GF markup) live in `reference.md` next to this file. Read the section each phase points to.
+Lookup tables (naming, breakpoints, button catalog, GF markup, grid) live in `reference.md` next to this file. Read the section each phase points to. `reference.md` also records this project's Figma values, so it is written by the skill: in a fresh project it doesn't exist yet. Then read `reference.boilerplate.md` instead (same rules, with `«FILL: …»` markers), and create `reference.md` from it in Phase 2 ("Project reference"). Never edit `reference.boilerplate.md` for a project.
 
 ## Hard rules
 
@@ -82,6 +82,11 @@ unconfirmed: [ Figma values marked "Proposed" or similar ]
 7. Ask the user to approve the manifest, and ask about each breakpoint whose frame has no layout guide (default: the theme's current values). Apply any corrections, then continue. **Stop here if not approved.**
 
 ## Phase 2 — Tokens and fonts
+
+**Project reference** (`reference.md` next to this file):
+
+- **First run** (no `reference.md`): copy `reference.boilerplate.md` to `reference.md`, delete its "Boilerplate" note, and replace every `«FILL: …»` with the approved manifest: §0 project and Figma URLs, §1 extra French translations, §2 two worked examples (one heading, one body style), §5 how the Figma buttons differ from the defaults, §6 the inputs' surface `bg-*` / `color-*`, §7 the grid read. `grep -n 'FILL:' reference.md` must print nothing.
+- **Later runs:** update §0 (read date) and the §2, §5, §6 and §7 project values when the Figma changed. Leave the rules alone.
 
 **Tokens** in `src/scss/_lib/vars/`:
 
@@ -169,7 +174,7 @@ Edit only the data arrays in `templates/page-styleguide.twig` and add the `forms
 
 End with:
 
-- **Written:** each file changed, one line each
+- **Written:** each file changed, one line each (including `reference.md`, created or updated)
 - **Aliased / legacy:** `old-key → token`, and keys kept at their old value
 - **Families:** built, skipped, and the variation choices written to the Button/Link clone group
 - **Fonts:** converted files, or to-dos if skipped
